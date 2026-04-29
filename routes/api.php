@@ -6,6 +6,7 @@ use App\Models\Student;
 use App\Models\Provinsi;
 use App\Models\Kabkot;
 use Illuminate\Support\Facades\Route;
+use App\Models\Hero;
 
 Route::post('/register', [AuthController::class, 'register']);
 
@@ -22,6 +23,29 @@ Route::get('/kabkot', function () {
 Route::get('/kabkot/{provinsi_id}', function ($provinsi_id) {
     return Kabkot::where('provinsi_id', $provinsi_id)->get();
 });
+
+
+Route::get('/hero', function () {
+    $heroes = \App\Models\Hero::whereNotNull('hero')->latest()->get();
+
+    return response()->json([
+        'images' => $heroes->map(fn($h) => asset('storage/' . $h->hero)),
+        'count' => $heroes->count()
+    ]);
+});
+
+Route::get('/programs', function () {
+    $programs = \App\Models\Program::all();
+    return $programs->map(function($program) {
+        return [
+            'id' => $program->id,
+            'title' => $program->title,
+            'description' => $program->description,
+            'image' => asset('storage/' . $program->image),
+        ];
+    });
+});
+
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);

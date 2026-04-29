@@ -35,7 +35,7 @@ return new class extends Migration
             $table->enum('status_pernikahan', ['belum_menikah', 'menikah', 'lainnya'])->nullable();
             $table->string('agama')->nullable();
 
-            $table->enum('status', ['pending', 'diterima', 'revisi', 'ditolak'])->default('pending');
+            $table->enum('status', ['pending', 'diterima', 'ditolak'])->default('pending');
 
             $table->timestamps();
         });
